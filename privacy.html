@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Pick and Peck</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: #1c1c1e;
+      background: #fffaf4;
+    }
+    body { max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    p, li { color: #3a3a3c; }
+    a { color: #9a3412; }
+    .meta { color: #636366; font-size: 0.9rem; }
+    nav { margin-bottom: 1.5rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a> ·
+    <a href="terms.html">Terms</a> ·
+    <a href="support.html">Support</a>
+  </nav>
+
+  <h1>Privacy Policy</h1>
+  <p class="meta">Pick and Peck · Last updated: August 18, 2026</p>
+
+  <p>
+    This policy describes how the iOS app <strong>Pick and Peck</strong> (“the App”)
+    handles information. The App is an independent group restaurant picker.
+    It is <strong>not a third-party restaurant brand</strong> and is
+    <strong>not affiliated with Google</strong>.
+  </p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>No ads and no third-party analytics or tracking SDKs in the App as shipped.</li>
+    <li>You join a flock with an anonymous Firebase session plus a display name and emoji you choose. The App does not use Google Sign-In.</li>
+    <li>Location is used to find restaurants near the host pin (Apple MapKit is the default source).</li>
+    <li>Live flock state (group code, members, votes, preferences, thin restaurant stubs) is stored in Firebase/Firestore so everyone in the flock can participate.</li>
+    <li>Restaurant cards and map images may be stored in Apple CloudKit’s public catalog for the App so later flocks can reuse place details. That catalog is not your personal iCloud Drive.</li>
+    <li>Optional Google Places lookups (off by default) use a developer API key for public place details. They do not access your Google account.</li>
+    <li>We do not sell your personal information.</li>
+  </ul>
+
+  <h2>Information the App uses</h2>
+  <ul>
+    <li><strong>Account / session</strong> — an anonymous Firebase user ID, plus the display name and emoji you enter. This is not a Google account.</li>
+    <li><strong>Location</strong> — when you allow it, to search for restaurants near the host pin.</li>
+    <li><strong>Flock activity</strong> — group code, ready state, lobby messages, votes, filters, and thin restaurant identifiers needed to run the session.</li>
+    <li><strong>Device settings</strong> — preferences such as whether optional Google Places enrichment is enabled in debug builds.</li>
+  </ul>
+
+  <h2>Google APIs</h2>
+  <p>
+    The App does not request Google user OAuth scopes (it does not ask for Gmail, Drive,
+    Photos, or your Google profile). If Google Places enrichment is turned on, the App may
+    call Google Places with a developer API key to look up public restaurant information
+    (for example a phone number or website). That is not signed in as you.
+  </p>
+  <p>
+    Pick and Peck’s use and transfer to any other app of information received from Google APIs
+    will adhere to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+    including the Limited Use requirements.
+  </p>
+
+  <h2>Firebase</h2>
+  <p>
+    Firebase Authentication (anonymous) and Cloud Firestore hold the live flock so members
+    can join, vote, and see results. Firebase is operated by Google. Google’s terms and
+    privacy policy apply to that infrastructure. We do not use Firebase for ads or analytics
+    in the App as shipped.
+  </p>
+
+  <h2>Apple MapKit and CloudKit</h2>
+  <p>
+    Nearby restaurant search and place details use Apple MapKit. Shared place cards and map
+    snapshots may be written to the App’s CloudKit public database so other users of Pick and Peck
+    can reuse them. Public CloudKit data is stored against the App’s container, not your personal
+    iCloud quota. Apple’s privacy policy applies to those services.
+  </p>
+
+  <h2>Website lookups</h2>
+  <p>
+    If a restaurant has a public HTTPS website, the App may fetch that page to read publicly
+    visible metadata (for example cuisine clues or a phone number). The App does not log you
+    into those sites.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    The App is not directed at children under 13. Do not provide personal information of children through the App.
+  </p>
+
+  <h2>Data retention and deletion</h2>
+  <ul>
+    <li>Leave or finish a flock to stop live session updates on your device.</li>
+    <li>Delete the App to remove remaining on-device data.</li>
+    <li>To request deletion of flock data associated with your anonymous session, email
+      <a href="mailto:rodrcode@gmail.com?subject=Pick%20and%20Peck%20Privacy">rodrcode@gmail.com</a>
+      and include the flock code if you have it.
+    </li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Decline location permission; you can still join a flock whose host already set a pin.</li>
+    <li>Do not enable Google Places enrichment (it is off by default).</li>
+    <li>Use a display name that is not your legal name if you prefer.</li>
+  </ul>
+
+  <h2>Third parties</h2>
+  <p>
+    Apple provides the App Store, iOS, MapKit, and CloudKit. Google provides Firebase and,
+    if enabled, Places. Restaurant businesses and their websites are independent third parties.
+    Their terms and privacy policies apply to those services.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    This policy may be updated when the App’s data practices change. The “Last updated” date at the top will change accordingly.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about privacy:
+    <a href="mailto:rodrcode@gmail.com?subject=Pick%20and%20Peck%20Privacy">rodrcode@gmail.com</a>
+  </p>
+
+  <p class="meta" style="margin-top: 2rem;">
+    <a href="index.html">Home</a> · <a href="support.html">Support</a>
+  </p>
+</body>
+</html>
