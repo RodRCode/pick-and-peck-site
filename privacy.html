@@ -42,9 +42,10 @@
     <li>No ads and no third-party analytics or tracking SDKs in the App as shipped.</li>
     <li>You join a flock with an anonymous Firebase session plus a display name and emoji you choose. The App does not use Google Sign-In.</li>
     <li>Location is used to find restaurants near the host pin (Apple MapKit is the default source).</li>
-    <li>Live flock state (group code, members, votes, preferences, thin restaurant stubs) is stored in Firebase/Firestore so everyone in the flock can participate.</li>
+    <li>Live flock state (group code, members, votes, preferences, thin restaurant stubs, and a few session timestamps such as when the host leaves the lobby) is stored in Firebase/Firestore so everyone in the flock can participate. We do not use Google Analytics or other tracking SDKs.</li>
     <li>Restaurant cards and map images may be stored in Apple CloudKit’s public catalog for the App so later flocks can reuse place details. That catalog is not your personal iCloud Drive.</li>
     <li>Optional Google Places lookups (off by default) use a developer API key for public place details. They do not access your Google account.</li>
+    <li>Optional tips use Apple In-App Purchase. Apple processes the payment; we do not see your card number. Tips do not unlock features.</li>
     <li>We do not sell your personal information.</li>
   </ul>
 
@@ -52,7 +53,7 @@
   <ul>
     <li><strong>Account / session</strong> — an anonymous Firebase user ID, plus the display name and emoji you enter. This is not a Google account.</li>
     <li><strong>Location</strong> — when you allow it, to search for restaurants near the host pin.</li>
-    <li><strong>Flock activity</strong> — group code, ready state, lobby messages, votes, filters, and thin restaurant identifiers needed to run the session.</li>
+    <li><strong>Flock activity</strong> — group code, ready state, lobby messages, votes, filters, thin restaurant identifiers, and coarse session timestamps (deck published, host left lobby, first swipe, results) needed to run and improve the session. Not a per-person screen recording.</li>
     <li><strong>Device settings</strong> — preferences such as whether optional Google Places enrichment is enabled in debug builds.</li>
   </ul>
 
