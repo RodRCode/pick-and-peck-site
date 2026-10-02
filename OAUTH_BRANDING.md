@@ -9,9 +9,9 @@ This is **not** legal advice. Branding checklist: https://support.google.com/clo
 | Field | Value |
 |-------|--------|
 | App name (Cloud + `<title>` + `<h1>`) | **Pick and Peck** |
-| Bundle ID | `com.raoulrod.chickentender` |
+| Bundle ID | `com.raoulrod.pickandpeck` |
 | Team | `NW7TXSWP52` |
-| Existing Firebase / GCP project | `chicken-tinder-d8905` |
+| Existing Firebase / GCP project | `pick-and-peck` |
 | Do **not** use | Connection Canvas Cloud project |
 
 ## Actual Google access today (2026-08-18)
@@ -30,9 +30,9 @@ If a Sensitive scope appears later: one-paragraph justification per scope + mayb
 
 ## Which Cloud project?
 
-**Brand `chicken-tinder-d8905`** (rename the OAuth app to Pick and Peck). That is already Firebase + the iOS app.
+**Brand the `pick-and-peck` Firebase/GCP project.** That is already Firebase + the iOS app.
 
-Do **not** create a second “Pick and Peck” Cloud project just for branding unless you are ready to migrate Firebase. A new project would not automatically own the existing anonymous-auth / Firestore app.
+Do **not** add iOS clients to `chicken-tinder-d8905` or Connection Canvas.
 
 Do **not** add iOS clients to the Connection Canvas project.
 
@@ -48,7 +48,7 @@ Google Auth Platform → Branding:
 - Privacy: `https://peck.rodrcode.com/privacy.html`
 - Terms: `https://peck.rodrcode.com/terms.html`
 - Authorized domain: `rodrcode.com`
-- Support email: `rodrcode@gmail.com`
+- Support email: `contact@rodrcode.com`
 - User type: External
 
 Audience → **In production** when anyone should be able to Allow. That is **not** an App Store / Play submit.
@@ -59,7 +59,7 @@ Search Console “Page indexing” does **nothing** for OAuth. `rodrcode.com` Do
 
 ## Clients (when you need them)
 
-- **iOS:** bundle `com.raoulrod.chickentender` only (do not also create a leftover ChickenTinder client and ship the wrong one).
+- **iOS:** bundle `com.raoulrod.pickandpeck` only (do not also create a leftover chickentender client and ship the wrong one).
 - **Android later:** package + **debug** SHA-1, and a **second** client at Play time with Play App Signing SHA-1.
   - Connection Canvas debug keystore on this Mac was `F4:94:34:84:0F:78:1D:D6:F6:16:E2:F4:86:A8:05:03:8C:97:F8:FB` — re-run `keytool` if PickAndPeck uses a different store.
 - Do not commit `client_secret*.json` or extra `google-services.json`.
