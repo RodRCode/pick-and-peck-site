@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "NW7TXSWP52.com.rodrcode.picknpeck"
+        ],
+        "components": [
+          {
+            "/": "/join/*",
+            "comment": "Matches Pick N Peck flock invite links like /join/ABC123"
+          },
+          {
+            "/": "/join",
+            "comment": "Matches /join?code=ABC123 fallback invite links"
+          }
+        ]
+      }
+    ]
+  }
+}

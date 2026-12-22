@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Flock — Pick N Peck</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: #1c1c1e;
+      background: #fffaf4;
+    }
+    body { max-width: 34rem; margin: 2.5rem auto; padding: 0 1.25rem 3rem; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #f0e4d7;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(28, 28, 30, 0.05);
+    }
+    h1 { font-size: 1.6rem; margin: 0 0 0.35rem; }
+    .sub { color: #636366; margin: 0 0 1.25rem; }
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #fffaf4;
+      border: 1px solid #ead8c5;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #9a3412;
+    }
+    .actions { display: flex; flex-direction: column; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-primary { background: #9a3412; color: #ffffff; }
+    .btn-secondary { background: #f5ebe0; color: #1c1c1e; }
+    .btn-copy { padding: 0.45rem 0.75rem; font-size: 0.85rem; border-radius: 8px; }
+    .hint { font-size: 0.88rem; color: #636366; margin-top: 1rem; }
+    a { color: #9a3412; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: #636366; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Join a Flock in Pick N Peck</h1>
+    <p class="sub" id="subtitle">You were invited to help pick where to eat.</p>
+
+    <div class="code-box" id="code-box" style="display: none;">
+      <span class="code" id="flock-code"></span>
+      <button class="btn btn-secondary btn-copy" id="copy-btn" type="button">Copy code</button>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="open-app-btn" href="picknpeck://">Open in Pick N Peck</a>
+      <a class="btn btn-secondary" id="app-store-btn" href="/">Get Pick N Peck on iPhone</a>
+    </div>
+
+    <p class="hint" id="hint">
+      Already have Pick N Peck installed? Tap <strong>Open in Pick N Peck</strong> above, or enter the 6-character code on the Home screen.
+    </p>
+  </div>
+
+  <footer>
+    <p><a href="/">Pick N Peck Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      // Replace with your live App Store URL once the v1.0 listing is assigned an App Store ID.
+      var APP_STORE_URL = "";
+
+      function extractCode() {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = (params.get("code") || "").trim().toUpperCase();
+        if (/^[A-Z0-9]{6}$/.test(fromQuery)) return fromQuery;
+
+        var match = window.location.pathname.match(/^\/join\/([A-Za-z0-9]{6})\/?$/);
+        if (match) return match[1].toUpperCase();
+        return "";
+      }
+
+      var code = extractCode();
+      var codeBox = document.getElementById("code-box");
+      var codeEl = document.getElementById("flock-code");
+      var openBtn = document.getElementById("open-app-btn");
+      var storeBtn = document.getElementById("app-store-btn");
+      var copyBtn = document.getElementById("copy-btn");
+
+      if (APP_STORE_URL) {
+        storeBtn.href = APP_STORE_URL;
+        storeBtn.textContent = "Download on the App Store";
+      }
+
+      if (code) {
+        codeBox.style.display = "flex";
+        codeEl.textContent = code;
+        openBtn.href = "picknpeck://join/" + encodeURIComponent(code);
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copyBtn.textContent = "Copied!";
+              setTimeout(function () { copyBtn.textContent = "Copy code"; }, 1800);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
