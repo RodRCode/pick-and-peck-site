@@ -85,8 +85,8 @@
 
   <script>
     (function () {
-      // Replace with your live App Store URL once the v1.0 listing is assigned an App Store ID.
-      var APP_STORE_URL = "";
+      var APP_STORE_ID = "6820338855";
+      var APP_STORE_URL = APP_STORE_ID ? ("https://" + "apps.apple.com/app/id" + APP_STORE_ID) : "";
 
       function extractCode() {
         var params = new URLSearchParams(window.location.search);
